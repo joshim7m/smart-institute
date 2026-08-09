@@ -19,13 +19,13 @@ const nav = [
 </script>
 
 <template>
-    <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header class="sticky top-0 z-30 border-b border-slate-100 bg-white/95 backdrop-blur">
         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
             <Link href="/" class="flex items-center gap-2.5">
-                <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 font-display text-lg font-extrabold text-white shadow-soft">
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#EC4899] to-[#A855F7] font-display text-lg font-extrabold text-white shadow-pink-glow">
                     SI
                 </div>
-                <span class="font-display text-lg font-bold tracking-tight text-slate-900">
+                <span class="font-display text-lg font-bold tracking-tight text-brand">
                     {{ page.props.institute?.name ?? 'Smart Institute' }}
                 </span>
             </Link>
@@ -35,24 +35,24 @@ const nav = [
                     v-for="item in nav"
                     :key="item.route"
                     :href="route(item.route)"
-                    class="group relative rounded-lg px-3 py-2 text-sm font-medium transition hover:text-indigo-600"
-                    :class="route().current(item.route) ? 'text-indigo-600' : 'text-slate-600'"
+                    class="group relative rounded-full px-3 py-2 text-sm font-medium transition hover:text-brand"
+                    :class="route().current(item.route) ? 'text-brand' : 'text-slate-700'"
                 >
                     {{ item.label }}
                     <span
-                        class="absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-indigo-600 transition-transform duration-300 group-hover:scale-x-100"
+                        class="absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#EC4899] to-[#A855F7] transition-transform duration-300 group-hover:scale-x-100"
                         :class="route().current(item.route) ? 'scale-x-100' : ''"
                     ></span>
                 </Link>
-                <Link href="/admission" class="ml-3 btn-primary">
+                <Link href="/admission" class="btn-primary ml-3">
                     Admission
                 </Link>
             </nav>
 
             <div class="flex items-center gap-2 md:hidden">
-                <Link href="/admission" class="btn-primary px-3.5 py-2">Admission</Link>
+                <Link href="/admission" class="btn-primary px-4 py-2">Admission</Link>
                 <button
-                    class="flex h-11 w-11 items-center justify-center rounded-lg text-slate-700 transition hover:bg-slate-100"
+                    class="flex h-11 w-11 items-center justify-center rounded-full text-slate-700 transition hover:bg-brand/10"
                     :aria-label="mobileOpen ? 'Close menu' : 'Open menu'"
                     @click="mobileOpen = true"
                 >

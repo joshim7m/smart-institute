@@ -59,10 +59,10 @@ const submit = () => {
             <div class="mx-auto max-w-4xl px-4 pb-24 sm:px-6 sm:pb-0 lg:px-8">
                 <form @submit.prevent="submit" class="space-y-6">
                     <!-- Trade -->
-                    <div v-reveal="0" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft sm:p-8">
+                    <div v-reveal="0" class="rounded-2xl border border-slate-100 bg-white p-6 shadow-card sm:p-8">
                         <div class="flex items-center gap-3">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-600 font-display text-sm font-bold text-white">1</span>
-                            <h2 class="font-display text-lg font-bold tracking-tight text-slate-900">Select Trade</h2>
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#EC4899] to-[#A855F7] font-display text-sm font-bold text-white shadow-pink-glow">1</span>
+                            <h2 class="font-display text-lg font-bold tracking-tight text-navy">Select Trade</h2>
                         </div>
                         <div class="mt-6">
                             <label for="trade_id" class="field-label">Trade Program</label>
@@ -80,10 +80,10 @@ const submit = () => {
                     </div>
 
                     <!-- Personal information -->
-                    <div v-reveal="100" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft sm:p-8">
+                    <div v-reveal="100" class="rounded-2xl border border-slate-100 bg-white p-6 shadow-card sm:p-8">
                         <div class="flex items-center gap-3">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-600 font-display text-sm font-bold text-white">2</span>
-                            <h2 class="font-display text-lg font-bold tracking-tight text-slate-900">Personal Information</h2>
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#EC4899] to-[#A855F7] font-display text-sm font-bold text-white shadow-pink-glow">2</span>
+                            <h2 class="font-display text-lg font-bold tracking-tight text-navy">Personal Information</h2>
                         </div>
                         <div class="mt-6 grid gap-4 sm:grid-cols-2 sm:gap-5">
                             <div>
@@ -150,10 +150,10 @@ const submit = () => {
                     </div>
 
                     <!-- Documents -->
-                    <div v-reveal="200" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft sm:p-8">
+                    <div v-reveal="200" class="rounded-2xl border border-slate-100 bg-white p-6 shadow-card sm:p-8">
                         <div class="flex items-center gap-3">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-600 font-display text-sm font-bold text-white">3</span>
-                            <h2 class="font-display text-lg font-bold tracking-tight text-slate-900">Documents</h2>
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#EC4899] to-[#A855F7] font-display text-sm font-bold text-white shadow-pink-glow">3</span>
+                            <h2 class="font-display text-lg font-bold tracking-tight text-navy">Documents</h2>
                         </div>
                         <div class="mt-6 grid gap-4 sm:grid-cols-3 sm:gap-5">
                             <div v-for="doc in [
@@ -162,7 +162,7 @@ const submit = () => {
                                 { field: 'signature', label: 'Signature' },
                             ]" :key="doc.field">
                                 <label :for="doc.field" class="field-label">{{ doc.label }}</label>
-                                <div class="relative rounded-xl border-2 border-dashed border-slate-300 p-5 text-center transition hover:border-indigo-400 hover:bg-indigo-50/40">
+                                <div class="relative rounded-xl border-2 border-dashed border-slate-200 p-5 text-center transition hover:border-brand/50 hover:bg-brand/5">
                                     <input
                                         :id="doc.field"
                                         type="file"
@@ -171,7 +171,7 @@ const submit = () => {
                                         @change="setFile(doc.field, $event)"
                                     />
                                     <div class="flex flex-col items-center gap-1.5">
-                                        <UploadCloud class="h-6 w-6 text-slate-400" />
+                                        <UploadCloud class="h-6 w-6 text-brand" />
                                         <p class="max-w-full truncate text-sm font-medium text-slate-700">
                                             {{ fileNames[doc.field] || 'Choose file' }}
                                         </p>
@@ -197,7 +197,7 @@ const submit = () => {
             </div>
 
             <!-- Sticky submit (mobile) -->
-            <div class="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white/95 p-3 backdrop-blur sm:hidden">
+            <div class="fixed inset-x-0 bottom-0 z-20 border-t border-slate-100 bg-white/95 p-3 backdrop-blur sm:hidden">
                 <button type="button" :disabled="form.processing" class="btn-primary w-full" :class="{ 'opacity-60': form.processing }" @click="submit">
                     <template v-if="form.processing">Submitting…</template>
                     <template v-else>Submit Application</template>

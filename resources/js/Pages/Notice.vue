@@ -31,15 +31,15 @@ const formatDate = (value) =>
                         v-for="(notice, index) in notices.data"
                         :key="notice.id"
                         v-reveal="index * 80"
-                        class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-soft transition hover:shadow-card sm:p-6"
+                        class="flex items-start gap-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-lift sm:p-6"
                     >
-                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+                        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#EC4899] to-[#A855F7] text-white shadow-pink-glow">
                             <Bell class="h-5 w-5" />
                         </div>
                         <div class="min-w-0 flex-1">
                             <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                                <h2 class="font-display text-lg font-bold tracking-tight text-slate-900">{{ notice.title }}</h2>
-                                <span class="shrink-0 self-start rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 sm:self-center">
+                                <h2 class="font-display text-lg font-bold tracking-tight text-navy">{{ notice.title }}</h2>
+                                <span class="shrink-0 self-start rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 sm:self-center">
                                     {{ formatDate(notice.published_date) }}
                                 </span>
                             </div>
@@ -57,12 +57,12 @@ const formatDate = (value) =>
                             v-if="link.url"
                             :href="link.url"
                             preserve-scroll
-                            class="rounded-lg border px-3 py-2 text-sm font-medium transition"
-                            :class="link.active ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-indigo-300 hover:text-indigo-600'"
+                            class="rounded-full px-4 py-2 text-sm font-medium transition"
+                            :class="link.active ? 'bg-gradient-to-r from-[#EC4899] to-[#A855F7] text-white shadow-pink-glow' : 'border border-slate-200 bg-white text-slate-600 hover:border-brand/40 hover:text-brand'"
                         >
                             <span v-html="link.label" />
                         </Link>
-                        <span v-else class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-400">
+                        <span v-else class="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-400">
                             <span v-html="link.label" />
                         </span>
                     </template>

@@ -52,10 +52,10 @@ onBeforeUnmount(() => {
                 v-if="open"
                 class="fixed inset-y-0 left-0 z-50 flex w-80 max-w-[85vw] flex-col bg-white shadow-lift md:hidden"
             >
-                <div class="flex h-16 items-center justify-between border-b border-slate-200 px-5">
-                    <span class="font-display text-lg font-bold tracking-tight text-slate-900">Menu</span>
+                <div class="flex h-16 items-center justify-between border-b border-slate-100 px-5">
+                    <span class="font-display text-lg font-bold tracking-tight text-brand">Menu</span>
                     <button
-                        class="flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100"
+                        class="flex h-11 w-11 items-center justify-center rounded-full text-slate-500 transition hover:bg-brand/10"
                         aria-label="Close menu"
                         @click="emit('close')"
                     >
@@ -70,22 +70,22 @@ onBeforeUnmount(() => {
                         v-for="item in nav"
                         :key="item.route"
                         :href="route(item.route)"
-                        class="flex min-h-[48px] items-center rounded-lg px-4 text-base font-medium transition"
-                        :class="route().current(item.route) ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700 hover:bg-slate-50'"
+                        class="flex min-h-[48px] items-center rounded-xl px-4 text-base font-medium transition"
+                        :class="route().current(item.route) ? 'bg-brand text-white' : 'text-slate-700 hover:bg-brand/10'"
                         @click="emit('close')"
                     >
                         {{ item.label }}
                     </Link>
                     <Link
                         href="/admission"
-                        class="mt-3 flex min-h-[48px] items-center justify-center rounded-lg bg-indigo-600 px-4 text-base font-semibold text-white transition hover:bg-indigo-500"
+                        class="btn-primary mt-3 flex min-h-[48px] w-full"
                         @click="emit('close')"
                     >
                         Apply for Admission
                     </Link>
                 </nav>
 
-                <div class="border-t border-slate-200 px-5 py-4 text-sm text-slate-500">
+                <div class="border-t border-slate-100 px-5 py-4 text-sm text-slate-500">
                     <p v-if="$page.props.institute?.phone">Call us: {{ $page.props.institute.phone }}</p>
                     <p v-if="$page.props.institute?.email" class="mt-1">{{ $page.props.institute.email }}</p>
                 </div>

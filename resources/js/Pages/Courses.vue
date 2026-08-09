@@ -27,7 +27,7 @@ const truncate = (text, length = 110) =>
 
         <section class="section-pad">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div v-if="courses.data.length" class="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+                <div v-if="courses.data.length" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     <Link
                         v-for="(course, index) in courses.data"
                         :key="course.id"
@@ -42,15 +42,16 @@ const truncate = (text, length = 110) =>
                                 :alt="course.title"
                                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                             />
-                            <span v-if="course.duration" class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-slate-950/80 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+                            <div v-else class="flex h-full w-full items-center justify-center bg-brand-50 font-display text-4xl font-extrabold text-brand-300">SI</div>
+                            <span v-if="course.duration" class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand shadow-sm">
                                 <Clock class="h-3.5 w-3.5" />
                                 {{ course.duration }}
                             </span>
                         </div>
                         <div class="p-5">
-                            <h2 class="font-display font-bold tracking-tight text-slate-900 transition group-hover:text-indigo-600">{{ course.title }}</h2>
+                            <h2 class="font-display font-bold tracking-tight text-navy transition group-hover:text-brand">{{ course.title }}</h2>
                             <p class="mt-2 text-sm leading-relaxed text-slate-600">{{ truncate(course.description) }}</p>
-                            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-indigo-600">
+                            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand">
                                 View Course
                                 <ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-1" />
                             </span>
@@ -67,12 +68,12 @@ const truncate = (text, length = 110) =>
                             v-if="link.url"
                             :href="link.url"
                             preserve-scroll
-                            class="rounded-lg border px-3 py-2 text-sm font-medium transition"
-                            :class="link.active ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-indigo-300 hover:text-indigo-600'"
+                            class="rounded-full px-4 py-2 text-sm font-medium transition"
+                            :class="link.active ? 'bg-gradient-to-r from-[#EC4899] to-[#A855F7] text-white shadow-pink-glow' : 'border border-slate-200 bg-white text-slate-600 hover:border-brand/40 hover:text-brand'"
                         >
                             <span v-html="link.label" />
                         </Link>
-                        <span v-else class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-400">
+                        <span v-else class="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-400">
                             <span v-html="link.label" />
                         </span>
                     </template>

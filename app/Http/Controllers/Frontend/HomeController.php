@@ -24,7 +24,7 @@ class HomeController extends Controller
         return Inertia::render('Home', [
             'sliders' => HeroSlider::where('is_active', true)->orderBy('sort_order')->get(),
             'trades' => Trade::where('is_active', true)->limit(6)->get(),
-            'courses' => WebCourse::where('is_active', true)->limit(6)->get(),
+            'courses' => WebCourse::where('is_active', true)->get(),
             'about' => About::first(),
             'institute' => $institute,
             'notices' => Notice::where('is_active', true)->latest('published_date')->limit(5)->get(),

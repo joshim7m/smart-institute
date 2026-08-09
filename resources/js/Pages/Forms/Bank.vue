@@ -40,7 +40,7 @@ const submit = () => {
 
         <section class="section-pad">
             <div class="mx-auto max-w-3xl px-4 pb-24 sm:px-6 sm:pb-0 lg:px-8">
-                <form @submit.prevent="submit" v-reveal class="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft sm:p-8">
+                <form @submit.prevent="submit" v-reveal class="rounded-2xl border border-slate-100 bg-white p-6 shadow-card sm:p-8">
                     <div class="grid gap-4 sm:gap-5">
                         <div>
                             <label for="trade_id" class="field-label">Select Trade *</label>
@@ -108,7 +108,7 @@ const submit = () => {
             </div>
 
             <!-- Sticky submit (mobile) -->
-            <div class="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white/95 p-3 backdrop-blur sm:hidden">
+            <div class="fixed inset-x-0 bottom-0 z-20 border-t border-slate-100 bg-white/95 p-3 backdrop-blur sm:hidden">
                 <button type="button" :disabled="form.processing" class="btn-primary w-full" :class="{ 'opacity-60': form.processing }" @click="submit">
                     <template v-if="form.processing">Submitting…</template>
                     <template v-else>Submit Information</template>

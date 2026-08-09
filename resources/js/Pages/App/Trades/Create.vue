@@ -1,0 +1,92 @@
+<script setup>
+import AppLayout from '@/Layouts/AppLayout.vue';
+import { Head, Link, useForm } from '@inertiajs/vue3';
+import PageHeader from '@/Components/App/PageHeader.vue';
+import Card from '@/Components/App/Card.vue';
+import TextInput from '@/Components/TextInput.vue';
+import InputLabel from '@/Components/InputLabel.vue';
+import InputError from '@/Components/InputError.vue';
+import PrimaryButton from '@/Components/PrimaryButton.vue';
+import SecondaryButton from '@/Components/SecondaryButton.vue';
+
+const form = useForm({
+    name: '',
+    slug: '',
+    code: '',
+    duration: '',
+    start_date: '',
+    end_date: '',
+    is_active: true,
+});
+
+const submit = () => {
+    form.post(route('app.trades.store'));
+};
+</script>
+
+<template>
+    <AppLayout>
+        <Head title="Create Trade" />
+
+        <PageHeader title="Create Trade" subtitle="Add a new trade to the institute">
+            <template #actions>
+                <Link :href="route('app.trades.index')" class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700">
+                    Back
+                </Link>
+            </template>
+        </PageHeader>
+
+        <Card>
+            <form @submit.prevent="submit" class="space-y-6">
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                    <div>
+                        <InputLabel for="name" value="Name" />
+                        <TextInput id="name" v-model="form.name" type="text" class="mt-1 block w-full" autofocus />
+                        <InputError :message="form.errors.name" class="mt-2" />
+                    </div>
+
+                    <div>
+                        <InputLabel for="slug" value="Slug" />
+                        <TextInput id="slug" v-model="form.slug" type="text" class="mt-1 block w-full" placeholder="Leave blank to auto-generate" />
+                        <InputError :message="form.errors.slug" class="mt-2" />
+                    </div>
+
+                    <div>
+                        <InputLabel for="code" value="Code" />
+                        <TextInput id="code" v-model="form.code" type="text" class="mt-1 block w-full" />
+                        <InputError :message="form.errors.code" class="mt-2" />
+                    </div>
+
+                    <div>
+                        <InputLabel for="duration" value="Duration" />
+                        <TextInput id="duration" v-model="form.duration" type="text" class="mt-1 block w-full" />
+                        <InputError :message="form.errors.duration" class="mt-2" />
+                    </div>
+
+                    <div>
+                        <InputLabel for="start_date" value="Start Date" />
+                        <TextInput id="start_date" v-model="form.start_date" type="date" class="mt-1 block w-full" />
+                        <InputError :message="form.errors.start_date" class="mt-2" />
+                    </div>
+
+                    <div>
+                        <InputLabel for="end_date" value="End Date" />
+                        <TextInput id="end_date" v-model="form.end_date" type="date" class="mt-1 block w-full" />
+                        <InputError :message="form.errors.end_date" class="mt-2" />
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <input id="is_active" v-model="form.is_active" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-900" />
+                    <InputLabel for="is_active" value="Active" />
+                </div>
+                <InputError :message="form.errors.is_active" class="mt-2" />
+
+                <div class="flex items-center gap-3">
+                    <PrimaryButton :disabled="form.processing">Create Trade</PrimaryButton>
+                    <SecondaryButton type="button" @click="form.reset()">Reset</SecondaryButton>
+                </div>
+            </form>
+        </Card>
+    </AppLayout>
+</template>

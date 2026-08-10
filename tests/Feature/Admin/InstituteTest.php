@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Institute;
+use Illuminate\Http\UploadedFile;
 
 beforeEach(function () {
     $this->admin = $this->adminUser();
@@ -76,7 +77,7 @@ test('admin can view an institute', function () {
     $this->actingAs($this->admin)
         ->get(route('app.institute.show', $institute))
         ->assertOk()
-        ->assertInertia(fn ($page) => $page->component('App/Institute/Detail/Index'));
+        ->assertInertia(fn ($page) => $page->component('App/Institute/Show'));
 });
 
 test('admin can view the institute edit form', function () {
@@ -102,6 +103,36 @@ test('admin can update an institute', function () {
         'id' => $institute->id,
         'name' => 'Updated Institute',
     ]);
+});
+
+test('admin can upload an institute logo', function () {
+    $institute = Institute::factory()->create();
+
+    $this->actingAs($this->admin)
+        ->put(route('app.institute.update', $institute), [
+            'name' => $institute->name,
+            'logo' => UploadedFile::fake()->image('logo.png', 100, 100),
+        ])
+        ->assertRedirect(route('app.institute.index'))
+        ->assertSessionHas('success');
+
+    $institute->refresh();
+
+    $this->assertMatchesRegularExpression('#^/uploads/institute/institute-'.$institute->id.'-[A-Za-z0-9]{10}\.png$#', $institute->logo);
+    $this->assertFileExists(public_path(ltrim($institute->logo, '/')));
+});
+
+test('updating without a logo keeps the existing logo', function () {
+    $institute = Institute::factory()->create(['logo' => '/uploads/institute/old-logo.png']);
+
+    $this->actingAs($this->admin)
+        ->put(route('app.institute.update', $institute), [
+            'name' => 'Updated Institute',
+            'logo' => '',
+        ])
+        ->assertRedirect(route('app.institute.index'));
+
+    $this->assertSame('/uploads/institute/old-logo.png', $institute->fresh()->logo);
 });
 
 test('admin can delete an institute', function () {

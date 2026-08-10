@@ -60,6 +60,7 @@ $tables = [
     'trainer_forms' => ['id', 'trade_id', 'name', 'phone', 'email', 'address', 'qualification', 'experience', 'date_of_birth', 'nid', 'photo_path', 'nid_path', 'signature_path', 'status', 'created_at', 'updated_at'],
     'student_bank_information_forms' => ['id', 'trade_id', 'student_name', 'phone', 'nid', 'bank_name', 'branch_name', 'account_holder', 'account_number', 'routing_number', 'created_at', 'updated_at'],
     'social_link_settings' => ['id', 'platform', 'url', 'icon', 'created_at', 'updated_at'],
+    'settings' => ['id', 'name', 'value', 'created_at', 'updated_at'],
 ];
 
 $uniqueColumns = [
@@ -84,6 +85,7 @@ $uniqueColumns = [
     'notices' => ['slug'],
     'expense_categories' => ['slug'],
     'gallery_categories' => ['slug'],
+    'settings' => ['name'],
 ];
 
 $foreignKeys = [
@@ -271,12 +273,13 @@ it('seeds frontend website content', function () {
 
     expect(DB::table('hero_sliders')->count())->toBe(3);
     expect(DB::table('about')->count())->toBe(1);
-    expect(DB::table('courses')->count())->toBe(4);
+    expect(DB::table('courses')->count())->toBe(5);
     expect(DB::table('gallery_categories')->count())->toBe(3);
     expect(DB::table('galleries')->count())->toBe(8);
     expect(DB::table('events')->count())->toBe(3);
     expect(DB::table('notices')->count())->toBe(3);
     expect(DB::table('social_link_settings')->count())->toBe(4);
+    expect(DB::table('settings')->count())->toBe(8);
 
     expect(Gallery::whereHas('category')->count())->toBe(8);
 });
@@ -289,7 +292,7 @@ it('is safe to seed repeatedly (idempotent)', function () {
     expect(Student::count())->toBe(4);
     expect(Employee::count())->toBe(3);
     expect(Institute::count())->toBe(1);
-    expect(DB::table('courses')->count())->toBe(4);
+    expect(DB::table('courses')->count())->toBe(5);
     expect(Role::count())->toBe(3);
     expect(Permission::count())->toBeGreaterThanOrEqual(40);
 });

@@ -4,6 +4,7 @@ import PageHeader from '../../../../Components/App/PageHeader.vue';
 import FlashMessage from '../../../../Components/App/FlashMessage.vue';
 import InputError from '../../../../Components/InputError.vue';
 import InputLabel from '../../../../Components/InputLabel.vue';
+import FileUpload from '../../../../Components/App/FileUpload.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 
 const props = defineProps({
@@ -15,13 +16,14 @@ const form = useForm({
     slug: props.course.slug ?? '',
     description: props.course.description ?? '',
     duration: props.course.duration ?? '',
-    image: props.course.image ?? '',
+    image: null,
     is_active: props.course.is_active,
 });
 
 const submit = () => {
     form.patch(route('app.web.courses.update', props.course.id), {
         preserveScroll: true,
+        forceFormData: true,
     });
 };
 </script>
@@ -70,7 +72,7 @@ const submit = () => {
 
                         <div>
                             <InputLabel for="image" value="Image" />
-                            <input id="image" v-model="form.image" type="text" placeholder="Path to image" class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 dark:placeholder-gray-400" />
+                            <FileUpload v-model="form.image" :preview="course.image" :max-size-mb="2" class="mt-1" />
                             <InputError class="mt-2" :message="form.errors.image" />
                         </div>
                     </div>

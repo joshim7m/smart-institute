@@ -14,6 +14,22 @@ import {
 
 const page = usePage();
 
+const nav = [
+    { label: 'Home', route: 'home' },
+    { label: 'Courses', route: 'courses' },
+    { label: 'About', route: 'about' },
+    { label: 'Gallery', route: 'gallery' },
+    { label: 'Notices', route: 'notice' },
+    { label: 'Events', route: 'events' },
+    { label: 'Contact', route: 'contact' },
+];
+
+const programs = [
+    { label: 'Admission', route: 'front.forms.admission' },
+    { label: 'Trainer Application', route: 'front.forms.trainer' },
+    { label: 'Bank Information', route: 'front.forms.bank' },
+];
+
 const platformIcons = {
     facebook: Facebook,
     youtube: Youtube,
@@ -46,10 +62,20 @@ const socialTintFor = (platform) => socialTint[platform?.toLowerCase()] ?? 'bg-b
             <div class="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
                 <div class="flex flex-col items-center text-center md:items-start md:text-left">
                     <div class="flex items-center gap-2.5">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#EC4899] to-[#A855F7] font-display text-lg font-extrabold text-white shadow-pink-glow">SI</div>
-                        <span class="font-display text-lg font-bold tracking-tight text-brand">
-                            {{ page.props.institute?.name ?? 'Smart Institute' }}
-                        </span>
+                        <img
+                            v-if="page.props.institute?.logo"
+                            :src="page.props.institute.logo"
+                            :alt="page.props.institute?.name ?? 'Smart Institute'"
+                            class="h-10 w-auto max-w-40 object-contain grayscale"
+                        />
+                        <template v-else>
+                            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#EC4899] to-[#A855F7] font-display text-lg font-extrabold text-white shadow-pink-glow">
+                                SI
+                            </div>
+                            <span class="font-display text-lg font-bold tracking-tight text-brand">
+                                {{ page.props.institute?.name ?? 'Smart Institute' }}
+                            </span>
+                        </template>
                     </div>
                     <p class="mt-4 text-sm leading-relaxed">
                         {{ page.props.institute?.detail?.description ?? 'NSDA Training Provider management platform for skill development in Bangladesh.' }}
@@ -115,7 +141,10 @@ const socialTintFor = (platform) => socialTint[platform?.toLowerCase()] ?? 'bg-b
         </div>
 
         <div class="relative border-t border-purple-100/60 py-5 text-center text-sm">
-            © {{ new Date().getFullYear() }} {{ page.props.institute?.name ?? 'Smart Institute' }}. All rights reserved.
+            {{
+                page.props.institute?.copyright ||
+                `© ${new Date().getFullYear()} ${page.props.institute?.name ?? 'Smart Institute'}. All rights reserved.`
+            }}
         </div>
     </footer>
 </template>

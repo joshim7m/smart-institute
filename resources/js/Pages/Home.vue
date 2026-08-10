@@ -137,14 +137,14 @@ const truncate = (text, length = 120) =>
 
             <button
                 @click="prev"
-                class="absolute left-4 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/10 p-2.5 text-white backdrop-blur transition hover:bg-white/25"
+                class="absolute left-4 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-white/10 p-2.5 text-white backdrop-blur transition hover:bg-white/25 md:block"
                 aria-label="Previous slide"
             >
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
             </button>
             <button
                 @click="next"
-                class="absolute right-4 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/10 p-2.5 text-white backdrop-blur transition hover:bg-white/25"
+                class="absolute right-4 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-white/10 p-2.5 text-white backdrop-blur transition hover:bg-white/25 md:block"
                 aria-label="Next slide"
             >
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
@@ -167,9 +167,13 @@ const truncate = (text, length = 120) =>
         </section>
 
         <!-- STATS STRIP -->
-        <section v-if="stats" class="relative z-10 mx-auto -mt-10 max-w-7xl px-4 sm:-mt-12 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-2 gap-2 rounded-3xl bg-gradient-to-r from-[#EC4899] to-[#A855F7] px-4 py-6 shadow-lift sm:grid-cols-4 sm:gap-4 sm:px-6 sm:py-8">
-                <StatCard v-for="(stat, index) in statItems" :key="stat.label" v-reveal="index * 100" :label="stat.label" :value="stat.value" :icon="stat.icon" />
+        <section v-if="stats" class="relative z-10 mx-auto -mt-10 max-w-7xl px-4 sm:-mt-14 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-gradient-to-r from-[#EC4899] via-[#A855F7] to-[#FF8C42] p-[2px] shadow-lift">
+                <div class="rounded-[calc(1.5rem-2px)] bg-gradient-to-br from-lavender/90 via-cream/90 to-pink-50/90 px-3 py-4 backdrop-blur sm:px-5 sm:py-6">
+                    <div class="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-5">
+                        <StatCard v-for="(stat, index) in statItems" :key="stat.label" v-reveal="index * 100" :label="stat.label" :value="stat.value" :icon="stat.icon" />
+                    </div>
+                </div>
             </div>
         </section>
 

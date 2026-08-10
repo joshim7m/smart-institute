@@ -6,8 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\About;
 use App\Models\Event;
 use App\Models\HeroSlider;
-use App\Models\Institute;
 use App\Models\Notice;
+use App\Models\Setting;
 use App\Models\Student;
 use App\Models\Trade;
 use App\Models\Trainer;
@@ -19,7 +19,7 @@ class HomeController extends Controller
 {
     public function index(): Response
     {
-        $institute = Institute::with('detail')->first();
+        $institute = Setting::profile();
 
         return Inertia::render('Home', [
             'sliders' => HeroSlider::where('is_active', true)->orderBy('sort_order')->get(),
@@ -33,7 +33,7 @@ class HomeController extends Controller
                 'trades' => Trade::where('is_active', true)->count(),
                 'trainers' => Trainer::where('is_active', true)->count(),
                 'students' => Student::where('is_active', true)->count(),
-                'established' => $institute?->detail?->established_date?->format('Y'),
+                'established' => $institute['detail']['established_date'] ? substr($institute['detail']['established_date'], 0, 4) : null,
             ],
         ]);
     }

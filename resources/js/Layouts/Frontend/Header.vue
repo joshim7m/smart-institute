@@ -22,12 +22,20 @@ const nav = [
     <header class="sticky top-0 z-30 border-b border-slate-100 bg-white/95 backdrop-blur">
         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
             <Link href="/" class="flex items-center gap-2.5">
-                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#EC4899] to-[#A855F7] font-display text-lg font-extrabold text-white shadow-pink-glow">
-                    SI
-                </div>
-                <span class="font-display text-lg font-bold tracking-tight text-brand">
-                    {{ page.props.institute?.name ?? 'Smart Institute' }}
-                </span>
+                <img
+                    v-if="page.props.institute?.logo"
+                    :src="page.props.institute.logo"
+                    :alt="page.props.institute?.name ?? 'Smart Institute'"
+                    class="h-10 w-auto max-w-40 object-contain"
+                />
+                <template v-else>
+                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#EC4899] to-[#A855F7] font-display text-lg font-extrabold text-white shadow-pink-glow">
+                        SI
+                    </div>
+                    <span class="font-display text-lg font-bold tracking-tight text-brand">
+                        {{ page.props.institute?.name ?? 'Smart Institute' }}
+                    </span>
+                </template>
             </Link>
 
             <nav class="hidden items-center gap-1 md:flex">

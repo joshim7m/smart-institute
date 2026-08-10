@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\About;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -31,10 +33,14 @@ class AboutController extends Controller
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
-            'image' => ['nullable', 'string', 'max:255'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,svg,webp', 'max:2048'],
         ]);
 
-        About::create($validated);
+        $about = About::create($validated);
+
+        if ($request->hasFile('image')) {
+            $about->update(['image' => $this->storeImage($request->file('image'), $about)]);
+        }
 
         return redirect()->route('app.web.about.index')->with('success', 'About content created successfully.');
     }
@@ -51,8 +57,12 @@ class AboutController extends Controller
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
-            'image' => ['nullable', 'string', 'max:255'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,svg,webp', 'max:2048'],
         ]);
+
+        if ($request->hasFile('image')) {
+            $validated['image'] = $this->storeImage($request->file('image'), $about);
+        }
 
         $about->update($validated);
 
@@ -64,5 +74,26 @@ class AboutController extends Controller
         $about->delete();
 
         return redirect()->route('app.web.about.index')->with('success', 'About content deleted successfully.');
+    }
+
+    private function storeImage(UploadedFile $file, ?About $about = null): string
+    {
+        $directory = public_path('uploads/hero');
+
+        if (! is_dir($directory)) {
+            mkdir($directory, 0755, true);
+        }
+
+        if ($about?->image) {
+            $oldPath = public_path(ltrim($about->image, '/'));
+            if (is_file($oldPath)) {
+                @unlink($oldPath);
+            }
+        }
+
+        $filename = 'about-'.($about?->id ?? uniqid()).'-'.Str::random(10).'.'.$file->getClientOriginalExtension();
+        $file->move($directory, $filename);
+
+        return '/uploads/hero/'.$filename;
     }
 }

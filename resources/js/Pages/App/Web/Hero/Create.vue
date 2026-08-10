@@ -4,13 +4,14 @@ import PageHeader from '../../../../Components/App/PageHeader.vue';
 import FlashMessage from '../../../../Components/App/FlashMessage.vue';
 import InputError from '../../../../Components/InputError.vue';
 import InputLabel from '../../../../Components/InputLabel.vue';
+import FileUpload from '../../../../Components/App/FileUpload.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 
 const form = useForm({
     title: '',
     subtitle: '',
     description: '',
-    image: '',
+    image: null,
     button_text: '',
     button_url: '',
     sort_order: 0,
@@ -20,6 +21,7 @@ const form = useForm({
 const submit = () => {
     form.post(route('app.web.hero.store'), {
         preserveScroll: true,
+        forceFormData: true,
     });
 };
 </script>
@@ -61,7 +63,7 @@ const submit = () => {
 
                     <div>
                         <InputLabel for="image" value="Image" />
-                        <input id="image" v-model="form.image" type="text" required placeholder="Path to image" class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 dark:placeholder-gray-400" />
+                        <FileUpload v-model="form.image" :max-size-mb="2" class="mt-1" />
                         <InputError class="mt-2" :message="form.errors.image" />
                     </div>
 

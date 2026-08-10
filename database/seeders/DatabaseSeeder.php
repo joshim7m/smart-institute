@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             RolePermissionSeeder::class,
             DemoDataSeeder::class,
             FrontendContentSeeder::class,
+            SettingSeeder::class,
         ]);
     }
 }

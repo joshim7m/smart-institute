@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\HeroSlider;
+use Illuminate\Http\UploadedFile;
 
 beforeEach(function () {
     $this->admin = $this->adminUser();
@@ -31,7 +32,7 @@ test('admin can store a hero slider', function () {
         ->post(route('app.web.hero.store'), [
             'title' => 'Welcome',
             'subtitle' => 'Join us today',
-            'image' => 'hero/welcome.jpg',
+            'image' => UploadedFile::fake()->image('welcome.jpg'),
             'button_text' => 'Admission',
             'button_url' => '/admission',
             'sort_order' => 1,
@@ -40,11 +41,16 @@ test('admin can store a hero slider', function () {
         ->assertRedirect(route('app.web.hero.index'))
         ->assertSessionHas('success');
 
+    $slider = HeroSlider::where('title', 'Welcome')->first();
+
     $this->assertDatabaseHas('hero_sliders', [
         'title' => 'Welcome',
         'sort_order' => 1,
         'is_active' => true,
     ]);
+
+    $this->assertMatchesRegularExpression('#^/uploads/hero/hero-[a-zA-Z0-9]+-[A-Za-z0-9]{10}\.jpg$#', $slider->image);
+    $this->assertFileExists(public_path(ltrim($slider->image, '/')));
 });
 
 test('hero image is required for storage', function () {
@@ -68,7 +74,6 @@ test('admin can update a hero slider', function () {
     $this->actingAs($this->admin)
         ->put(route('app.web.hero.update', $slider), [
             'title' => 'Updated Hero',
-            'image' => $slider->image,
             'is_active' => 0,
         ])
         ->assertRedirect(route('app.web.hero.index'))

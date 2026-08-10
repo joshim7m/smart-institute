@@ -7,6 +7,7 @@ import Card from '@/Components/App/Card.vue';
 import InputLabel from '@/Components/InputLabel.vue';
 import InputError from '@/Components/InputError.vue';
 import TextInput from '@/Components/TextInput.vue';
+import FileUpload from '@/Components/App/FileUpload.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
 import SecondaryButton from '@/Components/SecondaryButton.vue';
 
@@ -16,7 +17,7 @@ const form = useForm({
     phone: '',
     email: '',
     address: '',
-    logo: '',
+    logo: null,
     website: '',
     detail: {
         description: '',
@@ -26,7 +27,9 @@ const form = useForm({
 });
 
 const submit = () => {
-    form.post(route('app.institute.store'));
+    form.post(route('app.institute.store'), {
+        forceFormData: true,
+    });
 };
 </script>
 
@@ -83,7 +86,7 @@ const submit = () => {
 
                     <div>
                         <InputLabel for="logo" value="Logo" />
-                        <TextInput id="logo" type="text" class="mt-1 block w-full" v-model="form.logo" placeholder="Path to logo image" />
+                        <FileUpload v-model="form.logo" class="mt-1" />
                         <InputError class="mt-2" :message="form.errors.logo" />
                     </div>
 

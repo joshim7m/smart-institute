@@ -239,7 +239,7 @@ class DemoDataSeeder extends Seeder
         foreach ($expenseNames as $i => $name) {
             Expense::updateOrCreate(['name' => $name], [
                 'category_id' => $categoryModels[$i % count($categoryModels)]->id,
-                'amount' => rand(1500, 80000),
+                'amount' => rand(1500, 2000),
                 'expense_date' => now()->subMonths(rand(0, 2))->toDateString(),
                 'description' => 'Operational expense.',
                 'paid_by' => 'Admin',

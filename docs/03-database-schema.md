@@ -23,6 +23,8 @@ Employees (standalone, no login)
 
 Institutes ──→ InstituteDetail, InstituteBankInformation, InstituteLegalDocument
 
+Settings (standalone, key-value: name → value)
+
 Assets (standalone)
 Expenses ──→ ExpenseCategory
 
@@ -549,6 +551,16 @@ Website ──→ Hero, About, Courses, GalleryCategory → Gallery,
 | created_at | timestamp | NULLABLE |
 | updated_at | timestamp | NULLABLE |
 
+### settings
+
+| Column | Type | Constraints |
+|--------|------|-------------|
+| id | bigint unsigned | PK, auto-increment |
+| name | varchar(255) | NOT NULL, UNIQUE |
+| value | text | NULLABLE |
+| created_at | timestamp | NULLABLE |
+| updated_at | timestamp | NULLABLE |
+
 ---
 
 ## Table Indexes
@@ -582,6 +594,7 @@ Website ──→ Hero, About, Courses, GalleryCategory → Gallery,
 | notices | notices_slug_unique | slug |
 | expense_categories | expense_categories_slug_unique | slug |
 | gallery_categories | gallery_categories_slug_unique | slug |
+| settings | settings_name_unique | name |
 
 ### Foreign Key Indexes
 

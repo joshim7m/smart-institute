@@ -7,6 +7,8 @@ use App\Models\Gallery;
 use App\Models\GalleryCategory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -35,10 +37,12 @@ class GalleryController extends Controller
     {
         $validated = $request->validate([
             'title' => ['nullable', 'string', 'max:255'],
-            'image' => ['required', 'string', 'max:255'],
+            'image' => ['required', 'image', 'mimes:jpeg,png,jpg,svg,webp', 'max:2048'],
             'description' => ['nullable', 'string'],
             'category_id' => ['nullable', 'exists:gallery_categories,id'],
         ]);
+
+        $validated['image'] = $this->storeImage($request->file('image'));
 
         Gallery::create($validated);
 
@@ -50,5 +54,19 @@ class GalleryController extends Controller
         $gallery->delete();
 
         return redirect()->route('app.web.gallery.index')->with('success', 'Gallery image deleted successfully.');
+    }
+
+    private function storeImage(UploadedFile $file): string
+    {
+        $directory = public_path('uploads/hero');
+
+        if (! is_dir($directory)) {
+            mkdir($directory, 0755, true);
+        }
+
+        $filename = 'gallery-'.uniqid().'-'.Str::random(10).'.'.$file->getClientOriginalExtension();
+        $file->move($directory, $filename);
+
+        return '/uploads/hero/'.$filename;
     }
 }

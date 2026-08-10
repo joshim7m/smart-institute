@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\WebCourse;
+use Illuminate\Http\UploadedFile;
 
 beforeEach(function () {
     $this->admin = $this->adminUser();
@@ -32,7 +33,7 @@ test('admin can store a course', function () {
             'title' => 'Computer Basics',
             'description' => 'Introduction to computers',
             'duration' => '3 months',
-            'image' => 'courses/computer.jpg',
+            'image' => UploadedFile::fake()->image('computer.jpg'),
             'is_active' => 1,
         ])
         ->assertRedirect(route('app.web.courses.index'))
@@ -43,6 +44,11 @@ test('admin can store a course', function () {
         'slug' => 'computer-basics',
         'is_active' => true,
     ]);
+
+    $course = WebCourse::where('title', 'Computer Basics')->first();
+
+    $this->assertMatchesRegularExpression('#^/uploads/hero/course-[a-zA-Z0-9]+-[A-Za-z0-9]{10}\.jpg$#', $course->image);
+    $this->assertFileExists(public_path(ltrim($course->image, '/')));
 });
 
 test('course title is required for storage', function () {

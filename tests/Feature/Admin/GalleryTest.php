@@ -2,6 +2,7 @@
 
 use App\Models\Gallery;
 use App\Models\GalleryCategory;
+use Illuminate\Http\UploadedFile;
 
 beforeEach(function () {
     $this->admin = $this->adminUser();
@@ -33,16 +34,21 @@ test('admin can store a gallery image', function () {
     $this->actingAs($this->admin)
         ->post(route('app.web.gallery.store'), [
             'title' => 'Lab Session',
-            'image' => 'gallery/lab.jpg',
+            'image' => UploadedFile::fake()->image('lab.jpg'),
             'category_id' => $category->id,
         ])
         ->assertRedirect(route('app.web.gallery.index'))
         ->assertSessionHas('success');
 
+    $gallery = Gallery::where('title', 'Lab Session')->first();
+
     $this->assertDatabaseHas('galleries', [
         'title' => 'Lab Session',
         'category_id' => $category->id,
     ]);
+
+    $this->assertMatchesRegularExpression('#^/uploads/hero/gallery-[a-zA-Z0-9]+-[A-Za-z0-9]{10}\.jpg$#', $gallery->image);
+    $this->assertFileExists(public_path(ltrim($gallery->image, '/')));
 });
 
 test('gallery image is required for storage', function () {

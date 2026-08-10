@@ -4,7 +4,7 @@ import { onMounted, ref } from 'vue';
 const props = defineProps({
     label: { type: String, required: true },
     value: { type: [String, Number], default: '' },
-    icon: { type: Object, default: null },
+    icon: { type: [Object, Function], default: null },
 });
 
 const display = ref(typeof props.value === 'number' ? 0 : props.value);
@@ -28,11 +28,11 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="flex flex-col items-center gap-2 rounded-2xl bg-white/10 px-4 py-5 text-center backdrop-blur">
-        <span v-if="icon" class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#FFB84D] via-[#FF8C42] to-[#FF6B35] shadow-orange-glow">
-            <component :is="icon" class="h-5 w-5 text-white" />
+    <div class="flex flex-col items-center gap-1.5 rounded-2xl bg-white px-3 py-4 text-center shadow-card transition hover:-translate-y-0.5 hover:shadow-lift sm:gap-2 sm:px-5 sm:py-6">
+        <span v-if="icon" class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#FFB84D] via-[#FF8C42] to-[#FF6B35] shadow-orange-glow sm:h-10 sm:w-10">
+            <component :is="icon" class="h-4 w-4 text-white sm:h-5 sm:w-5" />
         </span>
-        <span class="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">{{ display }}</span>
-        <span class="text-xs font-medium uppercase tracking-wider text-white/80 sm:text-sm">{{ label }}</span>
+        <span class="font-display text-2xl font-bold tracking-tight text-navy sm:text-3xl">{{ display }}</span>
+        <span class="text-[11px] font-medium uppercase tracking-wider text-slate-500 sm:text-sm">{{ label }}</span>
     </div>
 </template>

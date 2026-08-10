@@ -2,7 +2,7 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\Institute;
+use App\Models\Setting;
 use App\Models\SocialLinkSetting;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -41,7 +41,7 @@ class HandleInertiaRequests extends Middleware
                 'error' => session('error'),
                 'status' => session('status'),
             ],
-            'institute' => Institute::with('detail')->first(),
+            'institute' => Setting::profile(),
             'socialLinks' => SocialLinkSetting::all(),
         ];
     }

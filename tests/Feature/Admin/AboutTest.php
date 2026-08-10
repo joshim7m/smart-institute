@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\About;
+use Illuminate\Http\UploadedFile;
 
 beforeEach(function () {
     $this->admin = $this->adminUser();
@@ -31,14 +32,19 @@ test('admin can store about content', function () {
         ->post(route('app.web.about.store'), [
             'title' => 'About Us',
             'description' => 'We train the next generation of technicians.',
-            'image' => 'about/about.jpg',
+            'image' => UploadedFile::fake()->image('about.jpg'),
         ])
         ->assertRedirect(route('app.web.about.index'))
         ->assertSessionHas('success');
 
+    $about = About::where('title', 'About Us')->first();
+
     $this->assertDatabaseHas('about', [
         'title' => 'About Us',
     ]);
+
+    $this->assertMatchesRegularExpression('#^/uploads/hero/about-[a-zA-Z0-9]+-[A-Za-z0-9]{10}\.jpg$#', $about->image);
+    $this->assertFileExists(public_path(ltrim($about->image, '/')));
 });
 
 test('about title and description are required', function () {

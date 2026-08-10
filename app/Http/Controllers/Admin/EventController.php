@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Event;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -36,14 +37,18 @@ class EventController extends Controller
             'description' => ['nullable', 'string'],
             'date' => ['nullable', 'date'],
             'location' => ['nullable', 'string', 'max:255'],
-            'image' => ['nullable', 'string', 'max:255'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,svg,webp', 'max:2048'],
             'is_active' => ['boolean'],
         ]);
 
         $validated['slug'] = $validated['slug'] ?? Str::slug($validated['title']);
         $validated['is_active'] = $request->boolean('is_active', true);
 
-        Event::create($validated);
+        $event = Event::create($validated);
+
+        if ($request->hasFile('image')) {
+            $event->update(['image' => $this->storeImage($request->file('image'), $event)]);
+        }
 
         return redirect()->route('app.web.events.index')->with('success', 'Event created successfully.');
     }
@@ -63,12 +68,16 @@ class EventController extends Controller
             'description' => ['nullable', 'string'],
             'date' => ['nullable', 'date'],
             'location' => ['nullable', 'string', 'max:255'],
-            'image' => ['nullable', 'string', 'max:255'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,svg,webp', 'max:2048'],
             'is_active' => ['boolean'],
         ]);
 
         $validated['slug'] = $validated['slug'] ?? Str::slug($validated['title']);
         $validated['is_active'] = $request->boolean('is_active', true);
+
+        if ($request->hasFile('image')) {
+            $validated['image'] = $this->storeImage($request->file('image'), $event);
+        }
 
         $event->update($validated);
 
@@ -80,5 +89,26 @@ class EventController extends Controller
         $event->delete();
 
         return redirect()->route('app.web.events.index')->with('success', 'Event deleted successfully.');
+    }
+
+    private function storeImage(UploadedFile $file, ?Event $event = null): string
+    {
+        $directory = public_path('uploads/hero');
+
+        if (! is_dir($directory)) {
+            mkdir($directory, 0755, true);
+        }
+
+        if ($event?->image) {
+            $oldPath = public_path(ltrim($event->image, '/'));
+            if (is_file($oldPath)) {
+                @unlink($oldPath);
+            }
+        }
+
+        $filename = 'event-'.($event?->id ?? uniqid()).'-'.Str::random(10).'.'.$file->getClientOriginalExtension();
+        $file->move($directory, $filename);
+
+        return '/uploads/hero/'.$filename;
     }
 }

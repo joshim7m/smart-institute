@@ -5,6 +5,7 @@ const props = defineProps({
     label: { type: String, required: true },
     value: { type: [String, Number], default: '' },
     icon: { type: [Object, Function], default: null },
+    tint: { type: String, default: 'from-[#EC4899] to-[#A855F7]' },
 });
 
 const display = ref(typeof props.value === 'number' ? 0 : props.value);
@@ -28,11 +29,11 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="flex flex-col items-center gap-1.5 rounded-2xl bg-white px-3 py-4 text-center shadow-card transition hover:-translate-y-0.5 hover:shadow-lift sm:gap-2 sm:px-5 sm:py-6">
-        <span v-if="icon" class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#FFB84D] via-[#FF8C42] to-[#FF6B35] shadow-orange-glow sm:h-10 sm:w-10">
+    <div class="flex flex-col items-center gap-1.5 px-1 py-2 text-center sm:gap-2 sm:px-4 sm:py-1">
+        <span v-if="icon" class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br shadow-md sm:h-11 sm:w-11" :class="tint">
             <component :is="icon" class="h-4 w-4 text-white sm:h-5 sm:w-5" />
         </span>
-        <span class="font-display text-2xl font-bold tracking-tight text-navy sm:text-3xl">{{ display }}</span>
-        <span class="text-[11px] font-medium uppercase tracking-wider text-slate-500 sm:text-sm">{{ label }}</span>
+        <span class="font-display text-xl font-extrabold tracking-tight text-navy sm:text-3xl">{{ display }}</span>
+        <span class="text-[10px] font-semibold uppercase leading-tight tracking-wider text-slate-400 sm:text-xs sm:tracking-widest">{{ label }}</span>
     </div>
 </template>

@@ -38,7 +38,7 @@ const nav = [
                 </template>
             </Link>
 
-            <nav class="hidden items-center gap-1 md:flex">
+            <nav class="hidden items-center gap-1 lg:flex">
                 <Link
                     v-for="item in nav"
                     :key="item.route"
@@ -57,7 +57,7 @@ const nav = [
                 </Link>
             </nav>
 
-            <div class="flex items-center gap-2 md:hidden">
+            <div class="flex items-center gap-2 lg:hidden">
                 <Link href="/admission" class="btn-primary px-4 py-2">Admission</Link>
                 <button
                     class="flex h-11 w-11 items-center justify-center rounded-full text-slate-700 transition hover:bg-brand/10"

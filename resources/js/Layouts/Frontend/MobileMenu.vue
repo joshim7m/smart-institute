@@ -37,7 +37,7 @@ onBeforeUnmount(() => {
             leave-from-class="opacity-100"
             leave-to-class="opacity-0"
         >
-            <div v-if="open" class="fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-sm md:hidden" @click="emit('close')"></div>
+            <div v-if="open" class="fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-sm lg:hidden" @click="emit('close')"></div>
         </transition>
 
         <transition
@@ -50,7 +50,7 @@ onBeforeUnmount(() => {
         >
             <div
                 v-if="open"
-                class="fixed inset-y-0 left-0 z-50 flex w-80 max-w-[85vw] flex-col bg-white shadow-lift md:hidden"
+                class="fixed inset-y-0 left-0 z-50 flex w-80 max-w-[85vw] flex-col bg-white shadow-lift lg:hidden"
             >
                 <div class="flex h-16 items-center justify-between border-b border-slate-100 px-5">
                     <span class="font-display text-lg font-bold tracking-tight text-brand">Menu</span>

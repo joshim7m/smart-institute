@@ -51,10 +51,10 @@ onMounted(() => {
 onUnmounted(() => clearInterval(timer));
 
 const statItems = computed(() => [
-    { label: 'Active Trades', value: props.stats?.trades ?? 0, icon: GraduationCap },
-    { label: 'Trainers', value: props.stats?.trainers ?? 0, icon: Users },
-    { label: 'Students', value: props.stats?.students ?? 0, icon: UsersRound },
-    { label: 'Established', value: props.stats?.established ?? '—', icon: CalendarDays },
+    { label: 'Active Trades', value: props.stats?.trades ?? 0, icon: GraduationCap, tint: 'from-[#EC4899] to-[#A855F7]' },
+    { label: 'Trainers', value: props.stats?.trainers ?? 0, icon: Users, tint: 'from-[#7B2CBF] to-[#9333EA]' },
+    { label: 'Students', value: props.stats?.students ?? 0, icon: UsersRound, tint: 'from-[#FF6B35] to-[#FF8C42]' },
+    { label: 'Established', value: props.stats?.established ?? '—', icon: CalendarDays, tint: 'from-emerald-500 to-teal-500' },
 ]);
 
 const dateParts = (value) => {
@@ -83,7 +83,7 @@ const truncate = (text, length = 120) =>
         <Head title="Home" />
 
         <!-- HERO -->
-        <section v-if="sliders.length" class="relative bg-slate-950">
+        <section v-if="sliders.length" class="relative overflow-hidden bg-slate-950">
             <div class="relative min-h-[560px] sm:min-h-[640px]">
                 <div
                     v-for="(slide, index) in sliders"
@@ -101,7 +101,7 @@ const truncate = (text, length = 120) =>
                     <div class="absolute inset-0 flex items-end">
                         <div class="mx-auto w-full max-w-7xl px-4 pb-24 pt-20 sm:px-6 lg:px-8">
                             <Transition name="hero-content">
-                                <div v-if="index === active" class="max-w-2xl">
+                                <div v-if="index === active" class="mx-auto max-w-2xl text-center sm:mx-0 sm:text-left">
                                     <span class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#EC4899] to-[#A855F7] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white shadow-pink-glow">
                                         <span class="h-2 w-2 animate-pulse rounded-full bg-white"></span>
                                         NSDA Training Provider
@@ -110,10 +110,10 @@ const truncate = (text, length = 120) =>
                                         {{ slide.title }}
                                     </h1>
                                     <p v-if="slide.subtitle" class="mt-4 text-lg font-medium text-brand-100 sm:text-xl">{{ slide.subtitle }}</p>
-                                    <p v-if="slide.description" class="mt-3 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
+                                    <p v-if="slide.description" class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-200 sm:mx-0 sm:text-base">
                                         {{ slide.description }}
                                     </p>
-                                    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
+                                    <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:justify-start sm:gap-4">
                                         <Link
                                             v-if="slide.button_url"
                                             :href="slide.button_url"
@@ -168,11 +168,11 @@ const truncate = (text, length = 120) =>
 
         <!-- STATS STRIP -->
         <section v-if="stats" class="relative z-10 mx-auto -mt-10 max-w-7xl px-4 sm:-mt-14 sm:px-6 lg:px-8">
-            <div class="rounded-3xl bg-gradient-to-r from-[#EC4899] via-[#A855F7] to-[#FF8C42] p-[2px] shadow-lift">
-                <div class="rounded-[calc(1.5rem-2px)] bg-gradient-to-br from-lavender/90 via-cream/90 to-pink-50/90 px-3 py-4 backdrop-blur sm:px-5 sm:py-6">
-                    <div class="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-5">
-                        <StatCard v-for="(stat, index) in statItems" :key="stat.label" v-reveal="index * 100" :label="stat.label" :value="stat.value" :icon="stat.icon" />
-                    </div>
+            <div class="relative overflow-hidden rounded-3xl bg-white p-3 shadow-lift ring-1 ring-slate-100 sm:p-5">
+                <div class="pointer-events-none absolute -right-8 -top-10 h-40 w-40 rounded-full bg-gradient-to-br from-[#EC4899]/10 to-[#A855F7]/10 blur-2xl"></div>
+                <div class="pointer-events-none absolute -bottom-10 -left-8 h-40 w-40 rounded-full bg-gradient-to-br from-[#FF8C42]/10 to-[#EC4899]/10 blur-2xl"></div>
+                <div class="relative grid grid-cols-4 gap-1.5 sm:gap-4">
+                    <StatCard v-for="(stat, index) in statItems" :key="stat.label" v-reveal="index * 100" :label="stat.label" :value="stat.value" :icon="stat.icon" :tint="stat.tint" />
                 </div>
             </div>
         </section>
@@ -186,34 +186,33 @@ const truncate = (text, length = 120) =>
                     highlight="for Your Career"
                     subtitle="Hands-on, practical courses designed to build real-world skills for your career."
                 />
-                <div class="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+                <div class="mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
                     <Link
                         v-for="(course, index) in courses"
                         :key="course.id"
                         :href="route('courses.show', course.slug)"
                         v-reveal="index * 80"
-                        class="group card overflow-hidden p-0"
+                        class="group flex gap-3 rounded-2xl border border-slate-100 bg-white p-3 shadow-card transition duration-300 hover:-translate-y-1 hover:border-brand-100 hover:shadow-lift lg:flex-col lg:gap-0 lg:overflow-hidden lg:p-0"
                     >
-                        <div class="relative aspect-video overflow-hidden bg-slate-100">
+                        <div class="relative h-24 w-28 shrink-0 self-center overflow-hidden rounded-xl bg-slate-100 lg:h-auto lg:w-full lg:self-auto lg:rounded-none lg:aspect-video">
                             <img
                                 v-if="course.image"
                                 :src="imageUrl(course.image)"
                                 :alt="course.title"
                                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                             />
-                            <div v-else class="flex h-full w-full items-center justify-center bg-brand-50 font-display text-4xl font-extrabold text-brand-300">SI</div>
+                            <div v-else class="flex h-full w-full items-center justify-center bg-brand-50 font-display text-3xl font-extrabold text-brand-300 lg:text-4xl">SI</div>
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent opacity-0 transition group-hover:opacity-100" />
-                            <span v-if="course.duration" class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand shadow-sm">
-                                <Clock class="h-3.5 w-3.5" />
+                            <span v-if="course.duration" class="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-brand shadow-sm lg:left-3 lg:top-3 lg:text-xs">
+                                <Clock class="h-3 w-3 lg:h-3.5 lg:w-3.5" />
                                 {{ course.duration }}
                             </span>
                         </div>
-                        <div class="p-5">
-                            <h3 class="font-display font-bold tracking-tight text-navy transition group-hover:text-brand">{{ course.title }}</h3>
-                            <p class="mt-2 text-sm leading-relaxed text-slate-600">{{ truncate(course.description, 110) }}</p>
-                            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand">
+                        <div class="flex min-w-0 flex-1 flex-col lg:p-5">
+                            <h3 class="line-clamp-2 font-display text-sm font-bold leading-snug tracking-tight text-navy transition group-hover:text-brand lg:text-base">{{ course.title }}</h3>
+                            <span class="mt-auto inline-flex items-center gap-1 pt-2 text-xs font-semibold text-brand lg:mt-4 lg:text-sm">
                                 View Course
-                                <ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                                <ArrowRight class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 lg:h-4 lg:w-4" />
                             </span>
                         </div>
                     </Link>

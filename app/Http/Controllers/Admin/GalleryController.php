@@ -37,7 +37,7 @@ class GalleryController extends Controller
     {
         $validated = $request->validate([
             'title' => ['nullable', 'string', 'max:255'],
-            'image' => ['required', 'image', 'mimes:jpeg,png,jpg,svg,webp', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,svg,webp'],
             'description' => ['nullable', 'string'],
             'category_id' => ['nullable', 'exists:gallery_categories,id'],
         ]);

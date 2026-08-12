@@ -56,7 +56,7 @@ class NoticeController extends Controller
     public function update(Request $request, Notice $notice): RedirectResponse
     {
         $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
+            'title' => ['nullable', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255', 'unique:notices,slug,'.$notice->id],
             'description' => ['nullable', 'string'],
             'published_date' => ['nullable', 'date'],

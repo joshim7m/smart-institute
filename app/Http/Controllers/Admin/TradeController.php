@@ -71,7 +71,7 @@ class TradeController extends Controller
     public function update(Request $request, Trade $trade): RedirectResponse
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['nullable', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255', 'unique:trades,slug,'.$trade->id],
             'code' => ['nullable', 'string', 'max:50'],
             'duration' => ['nullable', 'string', 'max:100'],

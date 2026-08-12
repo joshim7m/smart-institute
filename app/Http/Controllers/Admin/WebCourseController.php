@@ -32,11 +32,11 @@ class WebCourseController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
+            'title' => ['nullable', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255', 'unique:courses,slug'],
             'description' => ['nullable', 'string'],
             'duration' => ['nullable', 'string', 'max:100'],
-            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,svg,webp', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,svg,webp'],
             'is_active' => ['boolean'],
         ]);
 
@@ -61,12 +61,13 @@ class WebCourseController extends Controller
 
     public function update(Request $request, WebCourse $course): RedirectResponse
     {
+      
         $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
+            'title' => ['nullable', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255', 'unique:courses,slug,'.$course->id],
             'description' => ['nullable', 'string'],
             'duration' => ['nullable', 'string', 'max:100'],
-            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,svg,webp', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,svg,webp'],
             'is_active' => ['boolean'],
         ]);
 

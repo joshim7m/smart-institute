@@ -63,7 +63,7 @@ const submit = () => {
 
                     <div>
                         <InputLabel for="image" value="Image" />
-                        <FileUpload v-model="form.image" :max-size-mb="2" class="mt-1" />
+                        <FileUpload v-model="form.image" :max-size-mb="20" class="mt-1" />
                         <InputError class="mt-2" :message="form.errors.image" />
                     </div>
 

@@ -28,8 +28,8 @@ class SettingsController extends Controller
             'settings.*.name' => ['required', 'string', 'max:255', 'regex:/^[a-z0-9_]+$/'],
             'settings.*.value' => ['nullable', 'string'],
             'settings.*.removed' => ['sometimes', 'boolean'],
-            'logo' => ['nullable', 'file', 'mimes:jpeg,png,jpg,svg,webp', 'max:2048'],
-            'favicon' => ['nullable', 'file', 'mimes:jpeg,png,jpg,svg,webp,ico', 'max:512'],
+            'logo' => ['nullable', 'file', 'mimes:jpeg,png,jpg,svg,webp' ],
+            'favicon' => ['nullable', 'file', 'mimes:jpeg,png,jpg,svg,webp,ico'],
         ]);
 
         $submitted = array_values($validated['settings'] ?? []);

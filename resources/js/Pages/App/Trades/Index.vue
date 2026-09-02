@@ -65,6 +65,7 @@ const handleSearch = () => {
                             <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Slug</th>
                             <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Code</th>
                             <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Duration</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Cycle</th>
                             <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Start Date</th>
                             <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">End Date</th>
                             <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Status</th>
@@ -78,6 +79,7 @@ const handleSearch = () => {
                             <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{{ trade.slug ?? '—' }}</td>
                             <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{{ trade.code ?? '—' }}</td>
                             <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{{ trade.duration ?? '—' }}</td>
+                            <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{{ trade.cycle ?? '—' }}</td>
                             <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{{ formatDate(trade.start_date) }}</td>
                             <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{{ formatDate(trade.end_date) }}</td>
                             <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">
@@ -92,7 +94,7 @@ const handleSearch = () => {
                             </td>
                         </tr>
                         <tr v-if="trades.data.length === 0">
-                            <td colspan="9" class="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">No trades found.</td>
+                            <td colspan="10" class="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">No trades found.</td>
                         </tr>
                     </tbody>
                 </table>

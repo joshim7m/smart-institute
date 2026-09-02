@@ -53,6 +53,8 @@ const { search, onInput } = useDebouncedSearch('app.web.courses.index', props.fi
                             <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Title</th>
                             <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Slug</th>
                             <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Duration</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Level</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Cycle</th>
                             <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Status</th>
                             <th class="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Actions</th>
                         </tr>
@@ -66,6 +68,8 @@ const { search, onInput } = useDebouncedSearch('app.web.courses.index', props.fi
                             <td class="px-4 py-3 text-sm font-medium text-gray-900 dark:text-gray-100">{{ course.title }}</td>
                             <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{{ course.slug }}</td>
                             <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{{ course.duration || '—' }}</td>
+                            <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{{ course.level || '—' }}</td>
+                            <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{{ course.cycle || '—' }}</td>
                             <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">
                                 <StatusBadge :status="course.is_active ? 'active' : 'inactive'" />
                             </td>
@@ -79,7 +83,7 @@ const { search, onInput } = useDebouncedSearch('app.web.courses.index', props.fi
                             </td>
                         </tr>
                         <tr v-if="courses.data.length === 0">
-                            <td colspan="7" class="px-4 py-8 text-center text-sm text-gray-500 dark:text-gray-400">No courses found.</td>
+                            <td colspan="9" class="px-4 py-8 text-center text-sm text-gray-500 dark:text-gray-400">No courses found.</td>
                         </tr>
                     </tbody>
                 </table>

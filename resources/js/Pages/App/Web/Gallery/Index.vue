@@ -5,7 +5,9 @@ import Pagination from '../../../../Components/App/Pagination.vue';
 import DeleteButton from '../../../../Components/App/DeleteButton.vue';
 import FlashMessage from '../../../../Components/App/FlashMessage.vue';
 import Img from '../../../../Components/App/Img.vue';
+import ActionLink from '../../../../Components/App/ActionLink.vue';
 import { Head, Link } from '@inertiajs/vue3';
+import { Pencil } from 'lucide-vue-next';
 import { useDebouncedSearch } from '@/composables/useDebouncedSearch.js';
 
 const props = defineProps({
@@ -61,7 +63,12 @@ const { search, onInput } = useDebouncedSearch('app.web.gallery.index', props.fi
                             <td class="px-4 py-3 text-sm font-medium text-gray-900 dark:text-gray-100">{{ gallery.title || '—' }}</td>
                             <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{{ gallery.category?.name || '—' }}</td>
                             <td class="px-4 py-3 text-right">
-                                <DeleteButton :href="route('app.web.gallery.destroy', gallery.id)" />
+                                <div class="flex items-center justify-end gap-2">
+                                    <ActionLink :href="route('app.web.gallery.edit', gallery.id)" label="Edit" color="amber">
+                                        <Pencil class="h-4 w-4" />
+                                    </ActionLink>
+                                    <DeleteButton :href="route('app.web.gallery.destroy', gallery.id)" />
+                                </div>
                             </td>
                         </tr>
                         <tr v-if="galleries.data.length === 0">

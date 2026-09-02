@@ -2,7 +2,7 @@
 import { Link } from '@inertiajs/vue3';
 import { usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
-import { Menu } from 'lucide-vue-next';
+import { ChevronDown, FileText, Globe, GraduationCap, Landmark, LayoutDashboard, Menu, Settings, Users, Wallet } from 'lucide-vue-next';
 import DarkModeToggle from '@/Components/App/DarkModeToggle.vue';
 import Dropdown from '@/Components/Dropdown.vue';
 import DropdownLink from '@/Components/DropdownLink.vue';
@@ -15,13 +15,9 @@ const can = (permission) => page.props.permissions?.includes(permission) ?? fals
 
 const nav = [
     {
-        section: 'Dashboard',
-        items: [
-            { label: 'Dashboard', route: 'app.dashboard' },
-        ],
-    },
-    {
         section: 'Academic',
+        icon: GraduationCap,
+        iconClass: 'text-sky-400',
         items: [
             { label: 'Trades', route: 'app.trades.index', permission: 'trades.view' },
             { label: 'Trainers', route: 'app.trainers.index', permission: 'trainers.view' },
@@ -31,6 +27,8 @@ const nav = [
     },
     {
         section: 'Finance',
+        icon: Wallet,
+        iconClass: 'text-emerald-400',
         items: [
             { label: 'Assets', route: 'app.assets.index', permission: 'assets.view' },
             { label: 'Expense Categories', route: 'app.expense-categories.index', permission: 'expenses.view' },
@@ -39,12 +37,16 @@ const nav = [
     },
     {
         section: 'Institute',
+        icon: Landmark,
+        iconClass: 'text-amber-400',
         items: [
             { label: 'Institute Profile', route: 'app.institute.index', permission: 'institutes.view' },
         ],
     },
     {
         section: 'User Management',
+        icon: Users,
+        iconClass: 'text-violet-400',
         items: [
             { label: 'Users', route: 'app.users.index', permission: 'users.manage' },
             { label: 'Roles', route: 'app.roles.index', permission: 'roles.manage' },
@@ -52,6 +54,8 @@ const nav = [
     },
     {
         section: 'Website',
+        icon: Globe,
+        iconClass: 'text-blue-400',
         items: [
             { label: 'Hero Sliders', route: 'app.web.hero.index', permission: 'web.hero' },
             { label: 'About', route: 'app.web.about.index', permission: 'web.about' },
@@ -64,6 +68,8 @@ const nav = [
     },
     {
         section: 'Forms',
+        icon: FileText,
+        iconClass: 'text-pink-400',
         items: [
             { label: 'Admissions', route: 'app.forms.admissions.index', permission: 'forms.admissions' },
             { label: 'Trainer Applications', route: 'app.forms.trainers.index', permission: 'forms.trainers' },
@@ -72,6 +78,8 @@ const nav = [
     },
     {
         section: 'System',
+        icon: Settings,
+        iconClass: 'text-rose-400',
         items: [
             { label: 'Settings', route: 'app.settings.index', permission: 'settings.manage' },
         ],
@@ -80,14 +88,19 @@ const nav = [
 
 const isTrainer = computed(() => user.value?.user_type === 'trainer');
 
+const openSections = ref(new Set(['Academic']));
+
+const isSectionOpen = (section) => openSections.value.has(section);
+
+const toggleSection = (section) => {
+    const next = new Set(openSections.value);
+    next.has(section) ? next.delete(section) : next.add(section);
+    openSections.value = next;
+};
+
 const filteredNav = computed(() => {
     if (isTrainer.value) {
-        return [
-            {
-                section: 'Overview',
-                items: [{ label: 'Dashboard', route: 'app.trainer.dashboard', permission: 'trainer' }],
-            },
-        ];
+        return [];
     }
 
     return nav
@@ -110,19 +123,67 @@ const filteredNav = computed(() => {
                 <div class="text-sm font-semibold text-white">Smart Institute</div>
             </div>
 
-            <nav class="sidebar-nav h-[calc(100vh-4rem)] space-y-6 overflow-y-auto px-4 py-6">
+            <nav class="sidebar-nav h-[calc(100vh-4rem)] space-y-5 overflow-y-auto px-4 py-6">
+                <Link
+                    v-if="!isTrainer"
+                    :href="route('app.dashboard')"
+                    class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-gray-300 transition hover:bg-gray-800 hover:text-white"
+                    :class="{ 'bg-gray-800 text-white': route().current('app.dashboard') }"
+                >
+                    <LayoutDashboard class="h-4 w-4 text-indigo-400" />
+                    Dashboard
+                </Link>
+                <Link
+                    v-else
+                    :href="route('app.trainer.dashboard')"
+                    class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-gray-300 transition hover:bg-gray-800 hover:text-white"
+                    :class="{ 'bg-gray-800 text-white': route().current('app.trainer.dashboard') }"
+                >
+                    <LayoutDashboard class="h-4 w-4 text-indigo-400" />
+                    Dashboard
+                </Link>
                 <div v-for="group in filteredNav" :key="group.section">
-                    <div class="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">{{ group.section }}</div>
-                    <div class="space-y-1">
-                        <Link
-                            v-for="item in group.items"
-                            :key="item.route"
-                            :href="route(item.route)"
-                            class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-300 transition hover:bg-gray-800 hover:text-white"
-                            :class="{ 'bg-gray-800 text-white': route().current(item.route) }"
-                        >
-                            {{ item.label }}
-                        </Link>
+                    <button
+                        type="button"
+                        class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-wider text-gray-400 transition-colors duration-200 hover:bg-gray-800/50 hover:text-gray-200"
+                        :aria-expanded="isSectionOpen(group.section)"
+                        @click="toggleSection(group.section)"
+                    >
+                        <span class="flex items-center gap-2.5">
+                            <component :is="group.icon" class="h-4 w-4 shrink-0" :class="group.iconClass" />
+                            <span>{{ group.section }}</span>
+                        </span>
+                        <ChevronDown
+                            class="h-3.5 w-3.5 transition-transform duration-300 ease-in-out"
+                            :class="isSectionOpen(group.section) ? 'rotate-0' : '-rotate-90'"
+                        />
+                    </button>
+                    <div
+                        class="grid transition-[grid-template-rows] duration-300 ease-in-out"
+                        :class="isSectionOpen(group.section) ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+                    >
+                        <div class="min-h-0 overflow-hidden">
+                            <div
+                                class="relative space-y-0.5 pb-1 pt-0.5 transition-opacity duration-300"
+                                :class="isSectionOpen(group.section) ? 'opacity-100' : 'opacity-0'"
+                            >
+                                <span class="absolute bottom-2.5 left-5 top-1 w-px bg-gray-700/60" aria-hidden="true"></span>
+                                <Link
+                                    v-for="item in group.items"
+                                    :key="item.route"
+                                    :href="route(item.route)"
+                                    class="relative flex items-center rounded-lg py-2 pl-10 pr-3 text-sm font-medium text-gray-300 transition hover:bg-gray-800/70 hover:text-white"
+                                    :class="{ 'bg-indigo-600 text-white shadow-sm': route().current(item.route) }"
+                                >
+                                    <span
+                                        class="absolute left-[17px] h-1.5 w-1.5 rounded-full transition-colors duration-200"
+                                        :class="route().current(item.route) ? 'bg-white' : 'bg-gray-600'"
+                                        aria-hidden="true"
+                                    ></span>
+                                    {{ item.label }}
+                                </Link>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </nav>

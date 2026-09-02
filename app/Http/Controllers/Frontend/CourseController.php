@@ -20,6 +20,8 @@ class CourseController extends Controller
     {
         abort_unless($course->is_active, 404);
 
+        $course->load('modules.topics');
+
         return Inertia::render('Courses/Show', [
             'course' => $course,
             'related' => WebCourse::where('is_active', true)->whereKeyNot($course->id)->limit(3)->get(),

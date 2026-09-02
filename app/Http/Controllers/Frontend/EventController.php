@@ -12,8 +12,8 @@ class EventController extends Controller
     public function index(): Response
     {
         return Inertia::render('Events', [
-            'upcoming' => Event::where('is_active', true)->where('date', '>=', now())->latest('date')->paginate(6),
-            'past' => Event::where('is_active', true)->where('date', '<', now())->latest('date')->limit(4)->get(),
+            'upcoming' => Event::where('is_active', true)->where('date', '>=', now()->startOfDay())->latest('date')->paginate(6),
+            'past' => Event::where('is_active', true)->where('date', '<', now()->startOfDay())->latest('date')->limit(4)->get(),
         ]);
     }
 }

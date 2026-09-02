@@ -49,6 +49,7 @@ const { search, onInput } = useDebouncedSearch('app.web.events.index', props.fil
                     <thead class="bg-gray-50 dark:bg-gray-800">
                         <tr>
                             <th class="w-12 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">#</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Image</th>
                             <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Title</th>
                             <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Date</th>
                             <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Location</th>
@@ -59,6 +60,15 @@ const { search, onInput } = useDebouncedSearch('app.web.events.index', props.fil
                     <tbody class="divide-y divide-gray-200 bg-white dark:divide-gray-700 dark:bg-gray-800 dark:text-gray-100">
                         <tr v-for="(event, index) in events.data" :key="event.id">
                             <td class="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">{{ (events.current_page - 1) * events.per_page + index + 1 }}</td>
+                            <td class="px-4 py-3">
+                                <img
+                                    v-if="event.image"
+                                    :src="event.image"
+                                    :alt="event.title"
+                                    class="h-10 w-10 rounded-lg object-cover"
+                                />
+                                <span v-else class="text-sm text-gray-400 dark:text-gray-500">—</span>
+                            </td>
                             <td class="px-4 py-3 text-sm font-medium text-gray-900 dark:text-gray-100">{{ event.title }}</td>
                             <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{{ formatDate(event.date) }}</td>
                             <td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100">{{ event.location || '—' }}</td>
@@ -75,7 +85,7 @@ const { search, onInput } = useDebouncedSearch('app.web.events.index', props.fil
                             </td>
                         </tr>
                         <tr v-if="events.data.length === 0">
-                            <td colspan="6" class="px-4 py-8 text-center text-sm text-gray-500 dark:text-gray-400">No events found.</td>
+                            <td colspan="7" class="px-4 py-8 text-center text-sm text-gray-500 dark:text-gray-400">No events found.</td>
                         </tr>
                     </tbody>
                 </table>

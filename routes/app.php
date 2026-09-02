@@ -80,7 +80,7 @@ Route::middleware('auth')->prefix('app')->name('app.')->group(function () {
             Route::resource('about', AboutController::class)->middleware('can:web.about');
             Route::resource('courses', WebCourseController::class)->middleware('can:web.courses');
             Route::resource('gallery-categories', GalleryCategoryController::class)->middleware('can:web.gallery');
-            Route::resource('gallery', GalleryController::class)->only(['index', 'create', 'store', 'destroy'])->middleware('can:web.gallery');
+            Route::resource('gallery', GalleryController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])->middleware('can:web.gallery');
             Route::resource('events', EventController::class)->middleware('can:web.events');
             Route::resource('notice', NoticeController::class)->middleware('can:web.notice');
             Route::resource('social-links', SocialLinkController::class)->only(['index', 'create', 'store', 'destroy'])->middleware('can:web.social-links');
@@ -88,14 +88,17 @@ Route::middleware('auth')->prefix('app')->name('app.')->group(function () {
 
         // ── Forms ─────────────────────────────────────────────────
         Route::prefix('forms')->name('forms.')->group(function () {
+            Route::get('admissions/export', [StudentAdmissionFormController::class, 'export'])->name('admissions.export')->middleware('can:forms.admissions');
             Route::resource('admissions', StudentAdmissionFormController::class)->middleware('can:forms.admissions');
             Route::post('admissions/{admission}/approve', [StudentAdmissionFormController::class, 'approve'])->name('admissions.approve')->middleware('can:forms.admissions');
             Route::post('admissions/{admission}/reject', [StudentAdmissionFormController::class, 'reject'])->name('admissions.reject')->middleware('can:forms.admissions');
 
+            Route::get('trainers/export', [TrainerFormController::class, 'export'])->name('trainers.export')->middleware('can:forms.trainers');
             Route::resource('trainers', TrainerFormController::class)->middleware('can:forms.trainers');
             Route::post('trainers/{form}/approve', [TrainerFormController::class, 'approve'])->name('trainers.approve')->middleware('can:forms.trainers');
             Route::post('trainers/{form}/reject', [TrainerFormController::class, 'reject'])->name('trainers.reject')->middleware('can:forms.trainers');
 
+            Route::get('bank/export', [StudentBankInformationFormController::class, 'export'])->name('bank.export')->middleware('can:forms.bank');
             Route::resource('bank', StudentBankInformationFormController::class)->middleware('can:forms.bank');
             Route::post('bank/{form}/approve', [StudentBankInformationFormController::class, 'approve'])->name('bank.approve')->middleware('can:forms.bank');
         });

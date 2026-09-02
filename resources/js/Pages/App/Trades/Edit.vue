@@ -17,6 +17,7 @@ const form = useForm({
     slug: props.trade.slug ?? '',
     code: props.trade.code ?? '',
     duration: props.trade.duration ?? '',
+    cycle: props.trade.cycle ?? '4th cycle',
     start_date: props.trade.start_date ?? '',
     end_date: props.trade.end_date ?? '',
     is_active: props.trade.is_active ?? true,
@@ -64,6 +65,12 @@ const submit = () => {
                         <InputLabel for="duration" value="Duration" />
                         <TextInput id="duration" v-model="form.duration" type="text" class="mt-1 block w-full" />
                         <InputError :message="form.errors.duration" class="mt-2" />
+                    </div>
+
+                    <div>
+                        <InputLabel for="cycle" value="Cycle" />
+                        <TextInput id="cycle" v-model="form.cycle" type="text" class="mt-1 block w-full" />
+                        <InputError :message="form.errors.cycle" class="mt-2" />
                     </div>
 
                     <div>

@@ -49,6 +49,34 @@ class GalleryController extends Controller
         return redirect()->route('app.web.gallery.index')->with('success', 'Gallery image added successfully.');
     }
 
+    public function edit(Gallery $gallery): Response
+    {
+        return Inertia::render('App/Web/Gallery/Edit', [
+            'gallery' => $gallery,
+            'categories' => GalleryCategory::all(),
+        ]);
+    }
+
+    public function update(Request $request, Gallery $gallery): RedirectResponse
+    {
+        $validated = $request->validate([
+            'title' => ['nullable', 'string', 'max:255'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,svg,webp'],
+            'description' => ['nullable', 'string'],
+            'category_id' => ['nullable', 'exists:gallery_categories,id'],
+        ]);
+
+        if ($request->hasFile('image')) {
+            $validated['image'] = $this->storeImage($request->file('image'));
+        } else {
+            unset($validated['image']);
+        }
+
+        $gallery->update($validated);
+
+        return redirect()->route('app.web.gallery.index')->with('success', 'Gallery image updated successfully.');
+    }
+
     public function destroy(Gallery $gallery): RedirectResponse
     {
         $gallery->delete();

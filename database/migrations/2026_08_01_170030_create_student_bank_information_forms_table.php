@@ -13,7 +13,7 @@ return new class extends Migration
             $table->foreignId('trade_id')->constrained()->restrictOnDelete();
             $table->string('student_name');
             $table->string('phone', 15);
-            $table->string('nid', 15);
+            $table->string('nid', 25);
             $table->string('bank_name');
             $table->string('branch_name')->nullable();
             $table->string('account_holder');

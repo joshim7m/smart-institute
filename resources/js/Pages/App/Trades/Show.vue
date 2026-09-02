@@ -50,6 +50,10 @@ defineProps({
                         <dd class="text-sm text-gray-900 dark:text-gray-100">{{ trade.duration ?? '—' }}</dd>
                     </div>
                     <div class="flex items-center justify-between py-3">
+                        <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Cycle</dt>
+                        <dd class="text-sm text-gray-900 dark:text-gray-100">{{ trade.cycle ?? '—' }}</dd>
+                    </div>
+                    <div class="flex items-center justify-between py-3">
                         <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Start Date</dt>
                         <dd class="text-sm text-gray-900 dark:text-gray-100">{{ trade.start_date ?? '—' }}</dd>
                     </div>

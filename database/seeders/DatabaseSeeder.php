@@ -16,6 +16,10 @@ class DatabaseSeeder extends Seeder
             DemoDataSeeder::class,
             FrontendContentSeeder::class,
             SettingSeeder::class,
+            
+            StudentBankInformationSeeder::class,
+            StudentAdmissionFormSeeder::class,
+            TrainerFormSeeder::class,
         ]);
     }
 }

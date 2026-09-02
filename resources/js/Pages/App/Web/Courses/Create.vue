@@ -12,6 +12,8 @@ const form = useForm({
     slug: '',
     description: '',
     duration: '',
+    level: '',
+    cycle: '4th Cycle',
     image: null,
     is_active: true,
 });
@@ -59,11 +61,23 @@ const submit = () => {
                         <InputError class="mt-2" :message="form.errors.description" />
                     </div>
 
-                    <div class="grid gap-6 sm:grid-cols-2">
+                    <div class="grid gap-6 sm:grid-cols-3">
                         <div>
                             <InputLabel for="duration" value="Duration" />
                             <input id="duration" v-model="form.duration" type="text" placeholder="e.g. 6 months" class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 dark:placeholder-gray-400" />
                             <InputError class="mt-2" :message="form.errors.duration" />
+                        </div>
+
+                        <div>
+                            <InputLabel for="level" value="Level" />
+                            <input id="level" v-model="form.level" type="text" placeholder="e.g. Level 3" class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 dark:placeholder-gray-400" />
+                            <InputError class="mt-2" :message="form.errors.level" />
+                        </div>
+
+                        <div>
+                            <InputLabel for="cycle" value="Cycle" />
+                            <input id="cycle" v-model="form.cycle" type="text" class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 dark:placeholder-gray-400" />
+                            <InputError class="mt-2" :message="form.errors.cycle" />
                         </div>
 
                         <div>

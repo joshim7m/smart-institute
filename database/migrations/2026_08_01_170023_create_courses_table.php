@@ -12,6 +12,8 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('slug')->unique();
+            $table->string('level')->nullable();
+            $table->string('cycle')->default('4th Cycle');
             $table->text('description')->nullable();
             $table->string('duration', 100)->nullable();
             $table->string('image')->nullable();
@@ -20,10 +22,32 @@ return new class extends Migration
 
             $table->index('is_active');
         });
+
+        Schema::create('course_modules', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('course_id')->constrained('courses')->cascadeOnDelete();
+            $table->string('title');
+            $table->unsignedInteger('sort_order')->default(0);
+            $table->timestamps();
+
+            $table->index('course_id');
+        });
+
+        Schema::create('course_topics', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('course_module_id')->constrained('course_modules')->cascadeOnDelete();
+            $table->string('title');
+            $table->unsignedInteger('sort_order')->default(0);
+            $table->timestamps();
+
+            $table->index('course_module_id');
+        });
     }
 
     public function down(): void
     {
+        Schema::dropIfExists('course_topics');
+        Schema::dropIfExists('course_modules');
         Schema::dropIfExists('courses');
     }
 };

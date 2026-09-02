@@ -24,11 +24,11 @@ class HomeController extends Controller
         return Inertia::render('Home', [
             'sliders' => HeroSlider::where('is_active', true)->orderBy('sort_order')->get(),
             'trades' => Trade::where('is_active', true)->limit(6)->get(),
-            'courses' => WebCourse::where('is_active', true)->get(),
+            'courses' => WebCourse::where('is_active', true)->withCount('modules')->get(),
             'about' => About::first(),
             'institute' => $institute,
             'notices' => Notice::where('is_active', true)->latest('published_date')->limit(5)->get(),
-            'events' => Event::where('is_active', true)->where('date', '>=', now())->latest('date')->limit(3)->get(),
+            'events' => Event::where('is_active', true)->where('date', '>=', now()->startOfDay())->latest('date')->limit(3)->get(),
             'stats' => [
                 'trades' => Trade::where('is_active', true)->count(),
                 'trainers' => Trainer::where('is_active', true)->count(),

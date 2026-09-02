@@ -16,6 +16,7 @@ class Trade extends Model
         'slug',
         'code',
         'duration',
+        'cycle',
         'start_date',
         'end_date',
         'is_active',

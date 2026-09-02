@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Exports\TrainerFormExport;
 use App\Models\Trainer;
 use App\Models\TrainerForm;
 use App\Models\User;
@@ -12,6 +13,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Inertia\Inertia;
 use Inertia\Response;
+use Maatwebsite\Excel\Facades\Excel;
 
 class TrainerFormController extends Controller
 {
@@ -30,13 +32,32 @@ class TrainerFormController extends Controller
         ]);
     }
 
-    public function show(TrainerForm $form): Response
+    public function show(TrainerForm $trainer): Response
     {
-        $form->load('trade');
+        $trainer->load('trade');
 
         return Inertia::render('App/Forms/Trainers/Show', [
-            'form' => $form,
+            'form' => $trainer,
         ]);
+    }
+
+    public function export(Request $request)
+    {
+        $ids = collect(explode(',', (string) $request->ids))
+            ->map(fn ($id) => (int) trim($id))
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
+
+        return Excel::download(
+            new TrainerFormExport(
+                $ids ?: null,
+                $request->status ?: null,
+                $request->search ?: null,
+            ),
+            'trainer_applications_export.xlsx'
+        );
     }
 
     public function approve(TrainerForm $form): RedirectResponse

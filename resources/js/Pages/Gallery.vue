@@ -2,9 +2,10 @@
 import PageHero from '@/Components/Frontend/PageHero.vue';
 import FrontendLayout from '@/Layouts/FrontendLayout.vue';
 import { Head, Link, usePage } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { ChevronLeft, ChevronRight, X } from 'lucide-vue-next';
 
-defineProps({
+const props = defineProps({
     categories: { type: Array, default: () => [] },
     photos: { type: Object, default: null },
 });
@@ -18,6 +19,38 @@ const activeCategory = computed(() => {
 
 const imageUrl = (path) =>
     path && (path.startsWith('http') || path.startsWith('/')) ? path : '/storage/' + path;
+
+const lightboxIndex = ref(null);
+
+const photoList = computed(() => props.photos?.data ?? []);
+
+const showNext = () => {
+    if (lightboxIndex.value === null) return;
+    lightboxIndex.value = (lightboxIndex.value + 1) % photoList.value.length;
+};
+
+const showPrev = () => {
+    if (lightboxIndex.value === null) return;
+    lightboxIndex.value = (lightboxIndex.value - 1 + photoList.value.length) % photoList.value.length;
+};
+
+const closeLightbox = () => {
+    lightboxIndex.value = null;
+};
+
+const onKeydown = (event) => {
+    if (lightboxIndex.value === null) return;
+    if (event.key === 'Escape') closeLightbox();
+    if (event.key === 'ArrowRight') showNext();
+    if (event.key === 'ArrowLeft') showPrev();
+};
+
+onMounted(() => window.addEventListener('keydown', onKeydown));
+onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
+
+watch(lightboxIndex, (value) => {
+    document.body.style.overflow = value === null ? '' : 'hidden';
+});
 </script>
 
 <template>
@@ -55,7 +88,7 @@ const imageUrl = (path) =>
                 </div>
 
                 <div v-if="photos.data.length" class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-                    <div v-for="(photo, index) in photos.data" :key="photo.id" v-reveal="index * 60" class="group relative overflow-hidden rounded-2xl bg-slate-100 shadow-card">
+                    <div v-for="(photo, index) in photos.data" :key="photo.id" v-reveal="index * 60" class="group relative cursor-pointer overflow-hidden rounded-2xl bg-slate-100 shadow-card" @click="lightboxIndex = index">
                         <img
                             :src="imageUrl(photo.image)"
                             :alt="photo.title"
@@ -90,5 +123,64 @@ const imageUrl = (path) =>
                 </nav>
             </div>
         </section>
+
+        <Teleport to="body">
+            <Transition name="lightbox">
+                <div
+                    v-if="lightboxIndex !== null && photoList[lightboxIndex]"
+                    class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm sm:p-8"
+                    @click.self="closeLightbox"
+                >
+                    <button
+                        @click="closeLightbox"
+                        class="absolute right-5 top-5 z-10 rounded-full bg-white/10 p-2.5 text-white transition hover:bg-white/25"
+                        aria-label="Close"
+                    >
+                        <X class="h-6 w-6" />
+                    </button>
+
+                    <button
+                        v-if="photoList.length > 1"
+                        @click="showPrev"
+                        class="absolute left-4 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/25"
+                        aria-label="Previous image"
+                    >
+                        <ChevronLeft class="h-7 w-7" />
+                    </button>
+
+                    <img
+                        :src="imageUrl(photoList[lightboxIndex].image)"
+                        :alt="photoList[lightboxIndex].title"
+                        class="max-h-[78vh] max-w-full rounded-xl object-contain shadow-2xl"
+                    />
+
+                    <button
+                        v-if="photoList.length > 1"
+                        @click="showNext"
+                        class="absolute right-4 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/25"
+                        aria-label="Next image"
+                    >
+                        <ChevronRight class="h-7 w-7" />
+                    </button>
+
+                    <div class="mt-4 text-center text-white">
+                        <p class="text-sm font-semibold">{{ photoList[lightboxIndex].title }}</p>
+                        <p v-if="photoList[lightboxIndex].category" class="mt-0.5 text-xs text-slate-300">{{ photoList[lightboxIndex].category.name }}</p>
+                        <p class="mt-2 text-xs text-slate-400">{{ lightboxIndex + 1 }} / {{ photoList.length }}</p>
+                    </div>
+                </div>
+            </Transition>
+        </Teleport>
     </FrontendLayout>
 </template>
+
+<style scoped>
+.lightbox-enter-active,
+.lightbox-leave-active {
+    transition: opacity 0.25s ease;
+}
+.lightbox-enter-from,
+.lightbox-leave-to {
+    opacity: 0;
+}
+</style>

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class WebCourse extends Model
 {
@@ -16,6 +17,8 @@ class WebCourse extends Model
         'slug',
         'description',
         'duration',
+        'level',
+        'cycle',
         'image',
         'is_active',
     ];
@@ -25,5 +28,10 @@ class WebCourse extends Model
         return [
             'is_active' => 'boolean',
         ];
+    }
+
+    public function modules(): HasMany
+    {
+        return $this->hasMany(CourseModule::class, 'course_id')->orderBy('sort_order');
     }
 }
